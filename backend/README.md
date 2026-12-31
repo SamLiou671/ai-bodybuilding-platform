@@ -11,4 +11,4 @@ FastAPI 後端，部署到 Cloud Run。目前只有資料夾，還沒有程式�
 | `GET /api/v1/voice/schema/{intent}` | 回傳 `/schema/fields/{intent}.json` |
 | `POST /api/v1/voice/validate` | 檢查 JSON 是否符合 Schema |
 
-規格中的 `confirm`、`cancel`、`correct`、`history`、`export` 改在手機上完成，這樣沒有網路也能確認儲存。此項待確認。
+規格中的 `confirm`、`cancel`、`correct`、`history`、`export` 改在手機上完成，這樣沒有網路也能確認儲存（2026-12-31 決定）。

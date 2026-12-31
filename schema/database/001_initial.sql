@@ -409,6 +409,7 @@ CREATE TABLE reminder_settings (
   athlete_id TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
   item_code  TEXT NOT NULL,
   enabled    INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0,1)),
+  weekdays   TEXT NOT NULL DEFAULT '1,2,3,4,5,6,7',  -- 1 = 週一；訓練日、每週 Check-in 的星期
   PRIMARY KEY (athlete_id, item_code)
 );
 
