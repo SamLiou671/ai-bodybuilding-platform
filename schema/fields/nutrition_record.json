@@ -1,0 +1,67 @@
+{
+  "intent": "nutrition_record",
+  "name": "飲食紀錄",
+  "version": 1,
+  "status": "draft",
+  "target_table": "meal_items",
+  "min_optional_fields": 0,
+  "fields": [
+    {
+      "id": "nutrition.date",
+      "name": "日期",
+      "type": "date",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": "today",
+      "column": "meals.meal_date",
+      "description": "沒有說日期時帶入今天，並在預覽表單標示"
+    },
+    {
+      "id": "nutrition.meal_type",
+      "name": "餐次",
+      "type": "enum",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "default": null,
+      "column": "meals.meal_type",
+      "description": ""
+    },
+    {
+      "id": "nutrition.food",
+      "name": "食物",
+      "type": "reference",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": "foods",
+      "default": null,
+      "column": "meal_items.food_id",
+      "description": "對應食物資料庫；查不到就新增自訂食物"
+    },
+    {
+      "id": "nutrition.grams",
+      "name": "份量",
+      "type": "decimal",
+      "unit": "g",
+      "required": true,
+      "min": 0.1,
+      "max": 5000,
+      "enum": null,
+      "default": null,
+      "column": "meal_items.grams",
+      "description": "「一碗」由 food_portions 換算，並請使用者確認。營養素由資料庫計算，AI 不得估算"
+    }
+  ]
+}

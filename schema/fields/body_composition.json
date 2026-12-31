@@ -1,0 +1,88 @@
+{
+  "intent": "body_composition",
+  "name": "體組成",
+  "version": 1,
+  "status": "draft",
+  "target_table": "body_compositions",
+  "min_optional_fields": 1,
+  "fields": [
+    {
+      "id": "composition.date",
+      "name": "日期",
+      "type": "date",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": "today",
+      "column": "body_compositions.record_date",
+      "description": "沒有說日期時帶入今天，並在預覽表單標示"
+    },
+    {
+      "id": "composition.weight",
+      "name": "體重",
+      "type": "decimal",
+      "unit": "kg",
+      "required": false,
+      "min": 20,
+      "max": 300,
+      "enum": null,
+      "default": null,
+      "column": "body_compositions.weight_kg",
+      "description": ""
+    },
+    {
+      "id": "composition.body_fat",
+      "name": "體脂率",
+      "type": "decimal",
+      "unit": "%",
+      "required": false,
+      "min": 1,
+      "max": 70,
+      "enum": null,
+      "default": null,
+      "column": "body_compositions.body_fat_pct",
+      "description": ""
+    },
+    {
+      "id": "composition.skeletal_muscle",
+      "name": "骨骼肌",
+      "type": "decimal",
+      "unit": "kg",
+      "required": false,
+      "min": 5,
+      "max": 100,
+      "enum": null,
+      "default": null,
+      "column": "body_compositions.skeletal_muscle_kg",
+      "description": ""
+    },
+    {
+      "id": "composition.visceral_fat",
+      "name": "內臟脂肪等級",
+      "type": "integer",
+      "unit": null,
+      "required": false,
+      "min": 1,
+      "max": 30,
+      "enum": null,
+      "default": null,
+      "column": "body_compositions.visceral_fat_level",
+      "description": ""
+    },
+    {
+      "id": "composition.body_water",
+      "name": "體水分",
+      "type": "decimal",
+      "unit": "%",
+      "required": false,
+      "min": 20,
+      "max": 80,
+      "enum": null,
+      "default": null,
+      "column": "body_compositions.body_water_pct",
+      "description": ""
+    }
+  ]
+}

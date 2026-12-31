@@ -1,0 +1,101 @@
+{
+  "intent": "exercise_record",
+  "name": "單一動作紀錄",
+  "version": 1,
+  "status": "draft",
+  "target_table": "exercise_entries",
+  "min_optional_fields": 0,
+  "fields": [
+    {
+      "id": "exercise.date",
+      "name": "日期",
+      "type": "date",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": "today",
+      "column": "workout_sessions.session_date",
+      "description": "沒有說日期時帶入今天，並在預覽表單標示"
+    },
+    {
+      "id": "exercise.name",
+      "name": "動作名稱",
+      "type": "reference",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": "seed/exercises.csv",
+      "default": null,
+      "column": "exercise_entries.exercise_id",
+      "description": "必須對應到已知動作；對不到就請使用者選擇或新增"
+    },
+    {
+      "id": "exercise.weight",
+      "name": "重量",
+      "type": "decimal",
+      "unit": "kg",
+      "required": true,
+      "min": 0,
+      "max": 1000,
+      "enum": null,
+      "default": null,
+      "column": "exercise_sets.weight_kg",
+      "description": "徒手動作填 0"
+    },
+    {
+      "id": "exercise.reps",
+      "name": "次數",
+      "type": "integer",
+      "unit": "reps",
+      "required": true,
+      "min": 0,
+      "max": null,
+      "enum": null,
+      "default": null,
+      "column": "exercise_sets.reps",
+      "description": ""
+    },
+    {
+      "id": "exercise.sets",
+      "name": "組數",
+      "type": "integer",
+      "unit": "sets",
+      "required": true,
+      "min": 1,
+      "max": 50,
+      "enum": null,
+      "default": null,
+      "column": null,
+      "description": "展開成 exercise_sets 的多列，不單獨存欄位"
+    },
+    {
+      "id": "exercise.rir",
+      "name": "RIR",
+      "type": "integer",
+      "unit": null,
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "enum": null,
+      "default": null,
+      "column": "exercise_entries.rir",
+      "description": "整個動作一個值；「最後一組 RIR 2」存成 2"
+    },
+    {
+      "id": "exercise.notes",
+      "name": "備註",
+      "type": "text",
+      "unit": null,
+      "required": false,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": null,
+      "column": "exercise_entries.notes",
+      "description": ""
+    }
+  ]
+}
