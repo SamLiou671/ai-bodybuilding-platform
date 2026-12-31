@@ -183,7 +183,7 @@ Chirp 3 的台灣華語（`cmn-Hant-TW`）在 Google 的[語言清單](https://d
 
 ### Posing 姿勢清單（14 項）
 
-Front Position、Quarter Turn Right（1）、Quarter Turn Back、Quarter Turn Right（2）、Front Double Biceps、Front Lat Spread、Side Chest、Back Double Biceps、Back Lat Spread、Side Triceps、Vacuum Pose、Abdominals and Thighs、Classic Pose（自選）、Individual Routine。
+Front Position、Quarter Turn Right（1）、Quarter Turn Back、Quarter Turn Right（2）、Front Double Biceps、Front Lat Spread、Side Chest、Back Double Biceps、Rear Lat Spread、Side Triceps、Vacuum Pose、Abdominals and Thighs、Classic Pose（自選）、Individual Routine。
 
 ## 技術風險
 
@@ -267,7 +267,7 @@ Front Position、Quarter Turn Right（1）、Quarter Turn Back、Quarter Turn Ri
 | 1 | RIR 每個動作記一個 |
 | 2 | 一段話拆成多筆時，先存完整的，缺漏的留著補 |
 | 3 | 身體測量用 13 處圍度 |
-| 4 | 姿勢清單加入 Front 與 Back Lat Spread |
+| 4 | 姿勢清單加入 Front 與 Rear Lat Spread |
 | 6 | 週計畫自己排，另提供參考範本 |
 | 7 | 原始音訊轉錄後刪除 |
 | 8 | Meta Muse 先用分享文字匯入 |

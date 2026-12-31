@@ -403,6 +403,33 @@ CREATE TABLE memos (
 );
 CREATE INDEX idx_memos_date ON memos(athlete_id, memo_date);
 
+-- ========== 每日未完成提醒 ==========
+-- 項目與「怎樣算完成」定義在 rules/reminders.json。是否完成由各資料表即時判斷，不另外存狀態
+CREATE TABLE reminder_settings (
+  athlete_id TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  item_code  TEXT NOT NULL,
+  enabled    INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0,1)),
+  PRIMARY KEY (athlete_id, item_code)
+);
+
+-- 一天最多兩次通知；沒有未完成項目就不通知
+CREATE TABLE reminder_times (
+  athlete_id TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  slot       TEXT NOT NULL CHECK (slot IN ('morning','evening')),
+  notify_at  TEXT NOT NULL,                       -- HH:MM，當地時間
+  enabled    INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0,1)),
+  PRIMARY KEY (athlete_id, slot)
+);
+
+-- 使用者按「今天跳過」；只影響當天，不算完成
+CREATE TABLE reminder_skips (
+  athlete_id TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  skip_date  TEXT NOT NULL,
+  item_code  TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (athlete_id, skip_date, item_code)
+);
+
 -- ========== 語音 ==========
 CREATE TABLE voice_sessions (
   id                     TEXT PRIMARY KEY NOT NULL,

@@ -8,6 +8,7 @@
 | `fields/registry.json` | 語音意圖清單與優先順序 |
 | `fields/{intent}.json` | 每個意圖的欄位：型別、單位、範圍、必填、對應的資料表欄位 |
 | `rules/prep_rules.json` | 備賽判斷順序與可調整的門檻 |
+| `rules/reminders.json` | 每日提醒項目與完成條件 |
 | `rules/safety.json` | 警示症狀與就醫提醒文字 |
 | `reference/` | 計算公式的參考程式與核對案例 |
 | `seed/*.csv` | 10 類肌群、14 個姿勢、35 個動作、次要肌群 |
@@ -44,6 +45,7 @@ python -m unittest discover -s schema/tests -v
 | 營養 | `foods`、`food_portions`、`meals` → `meal_items`、`daily_nutrition_totals`、`nutrition_targets` |
 | 每週與備賽 | `weekly_checkins` → `checkin_photos`、`prep_suggestions` |
 | 備忘錄 | `memos` |
+| 每日提醒 | `reminder_settings`、`reminder_times`、`reminder_skips` |
 | Posing 與比賽 | `posing_practices`、`competitions` |
 | 語音 | `voice_sessions` → `voice_transcripts`、`voice_parsed_records` → `voice_confirmation_logs`、`provider_preferences` |
 | 匯入 | `import_batches` → `import_id_map` |

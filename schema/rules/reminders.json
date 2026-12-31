@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "status": "draft",
+  "principles": [
+    "只看當天，過了午夜就清空，不累積到隔天",
+    "有補記時，以紀錄的日期判斷，不是輸入的時間",
+    "通知只寫未完成的項目名稱，不顯示體重、血壓、症狀等數值",
+    "沒有未完成項目時不通知"
+  ],
+  "default_times": {"morning": "09:00", "evening": "21:00"},
+  "items": [
+    {"code": "checkin_morning", "name": "早上狀態", "slot": "morning", "default_enabled": true, "applies_when": "每天",
+     "table": "daily_checkins", "date_column": "checkin_date", "done_when": "體重、壓力、自覺恢復與睡眠（手錶分數，或自評加時數）都有值"},
+    {"code": "checkin_evening", "name": "傍晚狀態", "slot": "evening", "default_enabled": true, "applies_when": "每天",
+     "table": "daily_checkins", "date_column": "checkin_date", "done_when": "daytime_alertness 有值"},
+    {"code": "workout", "name": "訓練紀錄", "slot": "evening", "default_enabled": true, "applies_when": "當天有排訓練；休息日不提醒，沒有週計畫時也不提醒",
+     "table": "workout_sessions", "date_column": "session_date", "done_when": "當天至少一筆"},
+    {"code": "meal_breakfast", "name": "早餐", "slot": "evening", "default_enabled": true, "applies_when": "每天",
+     "table": "meals", "date_column": "meal_date", "done_when": "meal_type = breakfast 至少一筆"},
+    {"code": "meal_lunch", "name": "午餐", "slot": "evening", "default_enabled": true, "applies_when": "每天",
+     "table": "meals", "date_column": "meal_date", "done_when": "meal_type = lunch 至少一筆"},
+    {"code": "meal_dinner", "name": "晚餐", "slot": "evening", "default_enabled": true, "applies_when": "每天",
+     "table": "meals", "date_column": "meal_date", "done_when": "meal_type = dinner 至少一筆"},
+    {"code": "posing", "name": "Posing 練習", "slot": "evening", "default_enabled": false, "applies_when": "當天有排 Posing",
+     "table": "posing_practices", "date_column": "practice_date", "done_when": "當天至少一筆"},
+    {"code": "weekly_checkin", "name": "每週 Check-in", "slot": "evening", "default_enabled": false, "applies_when": "使用者選定的星期",
+     "table": "weekly_checkins", "date_column": "checkin_date", "done_when": "本週已有一筆"}
+  ]
+}

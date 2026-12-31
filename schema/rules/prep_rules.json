@@ -6,6 +6,7 @@
     "min_weight_days_7d": 4,
     "kcal_tolerance_pct": 10,
     "min_adherence_pct": 85,
+    "min_adherence_days": 4,
     "low_recovery": 2.5,
     "good_recovery": 3.5,
     "strength_drop_pct": 5.0,
@@ -27,7 +28,7 @@
     {"id": 5, "when": "體重下降 > fast_loss_pct 且力量下降", "suggestion": "建議考慮增加熱量或減少有氧", "safety_alert": false},
     {"id": 6, "when": "體重停滯，但照片或腰圍進步", "suggestion": "維持計畫", "safety_alert": false},
     {"id": 7, "when": "體重、腰圍、照片連續 stall_weeks 週停滯，且恢復良好", "suggestion": "建議考慮小幅減碳水或脂肪，或小幅增加有氧／步數", "safety_alert": false},
-    {"id": 8, "when": "進度超前（定義待確認，定義前不啟用）", "suggestion": "建議考慮放慢赤字", "safety_alert": false, "enabled": false},
+    {"id": 8, "when": "進度超前（尚無定義，2026-12-31 決定先停用）", "suggestion": "建議考慮放慢赤字", "safety_alert": false, "enabled": false},
     {"id": 9, "when": "其他", "suggestion": "維持計畫，下週再看", "safety_alert": false}
   ]
 }
