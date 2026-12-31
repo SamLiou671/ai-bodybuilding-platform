@@ -17,6 +17,7 @@
       "enum": null,
       "default": "today",
       "column": "meals.meal_date",
+      "required_when": null,
       "description": "沒有說日期時帶入今天，並在預覽表單標示"
     },
     {
@@ -35,6 +36,7 @@
       ],
       "default": null,
       "column": "meals.meal_type",
+      "required_when": null,
       "description": ""
     },
     {
@@ -48,6 +50,7 @@
       "enum": "foods",
       "default": null,
       "column": "meal_items.food_id",
+      "required_when": null,
       "description": "對應食物資料庫；查不到就新增自訂食物"
     },
     {
@@ -61,6 +64,7 @@
       "enum": null,
       "default": null,
       "column": "meal_items.grams",
+      "required_when": null,
       "description": "「一碗」由 food_portions 換算，並請使用者確認。營養素由資料庫計算，AI 不得估算"
     }
   ]

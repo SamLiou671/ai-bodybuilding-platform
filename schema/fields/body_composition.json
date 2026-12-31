@@ -17,6 +17,7 @@
       "enum": null,
       "default": "today",
       "column": "body_compositions.record_date",
+      "required_when": null,
       "description": "沒有說日期時帶入今天，並在預覽表單標示"
     },
     {
@@ -30,6 +31,7 @@
       "enum": null,
       "default": null,
       "column": "body_compositions.weight_kg",
+      "required_when": null,
       "description": ""
     },
     {
@@ -43,6 +45,7 @@
       "enum": null,
       "default": null,
       "column": "body_compositions.body_fat_pct",
+      "required_when": null,
       "description": ""
     },
     {
@@ -56,6 +59,7 @@
       "enum": null,
       "default": null,
       "column": "body_compositions.skeletal_muscle_kg",
+      "required_when": null,
       "description": ""
     },
     {
@@ -69,6 +73,7 @@
       "enum": null,
       "default": null,
       "column": "body_compositions.visceral_fat_level",
+      "required_when": null,
       "description": ""
     },
     {
@@ -82,6 +87,7 @@
       "enum": null,
       "default": null,
       "column": "body_compositions.body_water_pct",
+      "required_when": null,
       "description": ""
     }
   ]

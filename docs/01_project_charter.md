@@ -2,7 +2,7 @@
 
 2026-12-31 · 草案，待確認
 
-> 資料表的最新定義以 [`schema/`](../schema/README.md) 為準。
+> 資料表的最新定義以 [`schema/`](../schema/README.md) 為準；備賽、備忘錄與月曆的變更見[整合紀錄](sasd/contest_prep_integration.md)，與本文不同時以整合紀錄為準。
 
 ## 結論
 

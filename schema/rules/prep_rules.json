@@ -1,0 +1,33 @@
+{
+  "version": "0.3-draft",
+  "status": "門檻未經教練或醫療專業人員確認，未測試",
+  "note": "門檻都要做成可調整的設定，不可寫死在程式中。由上往下檢查，符合就停止。",
+  "thresholds": {
+    "min_weight_days_7d": 4,
+    "kcal_tolerance_pct": 10,
+    "min_adherence_pct": 85,
+    "low_recovery": 2.5,
+    "good_recovery": 3.5,
+    "strength_drop_pct": 5.0,
+    "fast_loss_pct": 1.0,
+    "conservative_loss_pct": 0.5,
+    "stall_pct": 0.2,
+    "stall_weeks": 2,
+    "single_score_alert": 2
+  },
+  "applies_to": {
+    "prep_phase": ["prep"],
+    "exclude_day_types": ["refeed", "diet_break"]
+  },
+  "rules": [
+    {"id": 1, "when": "出現警示症狀（任何階段都檢查）", "suggestion": "停止調整建議，顯示就醫提醒", "safety_alert": true},
+    {"id": 2, "when": "資料不足", "suggestion": "請補資料，不給調整建議", "safety_alert": false},
+    {"id": 3, "when": "飲食或訓練執行率 < min_adherence_pct", "suggestion": "先改善執行，不改計畫", "safety_alert": false},
+    {"id": 4, "when": "recovery_score ≤ low_recovery 且力量下降 ≥ strength_drop_pct", "suggestion": "建議考慮降低訓練量，或安排 refeed / diet break", "safety_alert": false},
+    {"id": 5, "when": "體重下降 > fast_loss_pct 且力量下降", "suggestion": "建議考慮增加熱量或減少有氧", "safety_alert": false},
+    {"id": 6, "when": "體重停滯，但照片或腰圍進步", "suggestion": "維持計畫", "safety_alert": false},
+    {"id": 7, "when": "體重、腰圍、照片連續 stall_weeks 週停滯，且恢復良好", "suggestion": "建議考慮小幅減碳水或脂肪，或小幅增加有氧／步數", "safety_alert": false},
+    {"id": 8, "when": "進度超前（定義待確認，定義前不啟用）", "suggestion": "建議考慮放慢赤字", "safety_alert": false, "enabled": false},
+    {"id": 9, "when": "其他", "suggestion": "維持計畫，下週再看", "safety_alert": false}
+  ]
+}

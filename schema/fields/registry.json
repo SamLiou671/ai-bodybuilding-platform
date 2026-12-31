@@ -32,6 +32,12 @@
       "schema": "daily_checkin.json"
     },
     {
+      "intent": "memo_record",
+      "name": "備忘錄",
+      "priority": "P1",
+      "schema": "memo_record.json"
+    },
+    {
       "intent": "nutrition_record",
       "name": "飲食紀錄",
       "priority": "P1",
@@ -81,7 +87,13 @@
     },
     {
       "intent": "recovery_metric",
-      "name": "睡眠時數、心率、HRV、痠痛",
+      "name": "心率、HRV、痠痛、步數",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "weekly_checkin",
+      "name": "每週 Check-in",
       "priority": "P2",
       "schema": null
     },

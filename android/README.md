@@ -13,7 +13,9 @@ Android App（Kotlin、Jetpack Compose、Room），最低支援 Android 9（API 
 | `recovery` | 每日狀態、恢復分析、血壓血氧、排水 |
 | `nutrition` | 飲食紀錄、食物資料庫 |
 | `posing` | Posing 紀錄，之後加入影片分析 |
-| `periodization` | 週期、課表、比賽 |
+| `periodization` | 週期、課表、比賽、每週 Check-in、備賽分析 |
+| `memo` | 備忘錄 |
+| `calendar` | 月曆、單日紀錄；只讀取，不存資料 |
 | `import_export` | 舊資料匯入、CSV 匯出 |
 
 功能模組之間不互相呼叫，共用資料一律經過 `database`。

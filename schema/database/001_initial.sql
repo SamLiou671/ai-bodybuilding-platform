@@ -15,6 +15,8 @@ CREATE TABLE athletes (
   birth_year             INTEGER,
   height_cm              REAL CHECK (height_cm > 0),
   division               TEXT,
+  prep_phase             TEXT NOT NULL DEFAULT 'offseason' CHECK (prep_phase IN ('offseason','prep','peak_week','recovery')),
+  prep_start_date        TEXT,
   activity_factor        REAL,
   target_stage_weight_kg REAL,
   weight_class_cap_kg    REAL,
@@ -36,6 +38,13 @@ CREATE TABLE exercises (
   muscle_group_code TEXT NOT NULL REFERENCES muscle_groups(code),
   detail_tag        TEXT,                       -- 上胸、背闊肌等細項，只當標籤
   is_custom         INTEGER NOT NULL DEFAULT 0 CHECK (is_custom IN (0,1))
+);
+
+-- 次要肌群只作紀錄，不計組數
+CREATE TABLE exercise_secondary_muscles (
+  exercise_id       TEXT NOT NULL REFERENCES exercises(id) ON DELETE CASCADE,
+  muscle_group_code TEXT NOT NULL REFERENCES muscle_groups(code),
+  PRIMARY KEY (exercise_id, muscle_group_code)
 );
 
 CREATE TABLE poses (
@@ -64,6 +73,9 @@ CREATE TABLE exercise_entries (
   exercise_id TEXT NOT NULL REFERENCES exercises(id),
   position    INTEGER NOT NULL DEFAULT 1,
   rir         INTEGER CHECK (rir BETWEEN 0 AND 10),  -- 每個動作一個，不分組
+  is_key_lift  INTEGER NOT NULL DEFAULT 0 CHECK (is_key_lift IN (0,1)),  -- 用來追蹤力量趨勢
+  is_planned   INTEGER NOT NULL DEFAULT 0 CHECK (is_planned IN (0,1)),
+  is_completed INTEGER NOT NULL DEFAULT 1 CHECK (is_completed IN (0,1)),
   notes       TEXT,
   created_at  TEXT NOT NULL,
   updated_at  TEXT NOT NULL
@@ -136,29 +148,52 @@ CREATE TABLE skinfold_records (
 );
 
 -- ========== 恢復與健康 ==========
+-- 早上填一次，傍晚可再補白天精神等欄位，都更新同一列
 CREATE TABLE daily_checkins (
   id                 TEXT PRIMARY KEY NOT NULL,
   athlete_id         TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
   checkin_date       TEXT NOT NULL,
   weight_kg          REAL CHECK (weight_kg > 0),
+  -- 睡眠：原始資料
+  watch_sleep_score  REAL CHECK (watch_sleep_score BETWEEN 0 AND 100), -- 沒測到為 NULL，不可填 0
+  watch_model        TEXT,
+  sleep_self         INTEGER CHECK (sleep_self BETWEEN 1 AND 5),
+  sleep_hours        REAL CHECK (sleep_hours BETWEEN 0 AND 24),
+  bed_time           TEXT,                       -- YYYY-MM-DDTHH:MM，當地時間
+  wake_time          TEXT,
+  daytime_alertness  INTEGER CHECK (daytime_alertness BETWEEN 1 AND 5),
+  -- 睡眠：計算結果（1–5，存完整數值）
   sleep_score        REAL CHECK (sleep_score BETWEEN 1 AND 5),
-  stress_score       REAL CHECK (stress_score BETWEEN 1 AND 5),  -- 5 = 壓力最大
-  recovery_score     REAL CHECK (recovery_score BETWEEN 1 AND 5),
-  diet_score         REAL CHECK (diet_score BETWEEN 1 AND 5),
-  digestion_score    REAL CHECK (digestion_score BETWEEN 1 AND 5),
-  training_score     REAL CHECK (training_score BETWEEN 1 AND 5),
-  complaint          TEXT,
+  sleep_source       TEXT CHECK (sleep_source IN ('watch','self_full','self_basic','legacy_self')),
+  -- 自評 1–5
+  stress             INTEGER CHECK (stress BETWEEN 1 AND 5),           -- 5 = 壓力最大
+  legacy_stress_10   INTEGER CHECK (legacy_stress_10 BETWEEN 1 AND 10), -- 舊系統原始值
+  self_recovery      INTEGER CHECK (self_recovery BETWEEN 1 AND 5),
+  hunger             INTEGER CHECK (hunger BETWEEN 1 AND 5),           -- 5 = 最餓
+  energy             INTEGER CHECK (energy BETWEEN 1 AND 5),
+  mood               INTEGER CHECK (mood BETWEEN 1 AND 5),
+  digestion          INTEGER CHECK (digestion BETWEEN 1 AND 5),
+  diet_score         INTEGER CHECK (diet_score BETWEEN 1 AND 5),
+  training_score     INTEGER CHECK (training_score BETWEEN 1 AND 5),
+  bloating           INTEGER CHECK (bloating IN (0,1)),
   water_manipulation INTEGER NOT NULL DEFAULT 0 CHECK (water_manipulation IN (0,1)),
+  notes              TEXT,
   created_at         TEXT NOT NULL,
   updated_at         TEXT NOT NULL,
   UNIQUE (athlete_id, checkin_date)
+);
+
+-- 症狀代碼見 rules/safety.json；警示症狀會停止所有調整建議
+CREATE TABLE daily_symptoms (
+  checkin_id   TEXT NOT NULL REFERENCES daily_checkins(id) ON DELETE CASCADE,
+  symptom_code TEXT NOT NULL,
+  PRIMARY KEY (checkin_id, symptom_code)
 );
 
 CREATE TABLE recovery_metrics (
   id             TEXT PRIMARY KEY NOT NULL,
   athlete_id     TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
   record_date    TEXT NOT NULL,
-  sleep_hours    REAL CHECK (sleep_hours BETWEEN 0 AND 24),
   resting_hr_bpm INTEGER,
   hrv_ms         REAL,
   soreness       INTEGER CHECK (soreness BETWEEN 1 AND 10),
@@ -262,8 +297,9 @@ CREATE TABLE daily_nutrition_totals (
   carb_g      REAL,
   fat_g       REAL,
   fiber_g     REAL,
-  water_l     REAL,
+  water_ml    REAL,
   sodium_mg   REAL,
+  day_type    TEXT NOT NULL DEFAULT 'normal' CHECK (day_type IN ('normal','refeed','diet_break')), -- 解讀體重時要納入
   created_at  TEXT NOT NULL,
   updated_at  TEXT NOT NULL,
   UNIQUE (athlete_id, record_date)
@@ -274,12 +310,12 @@ CREATE TABLE nutrition_targets (
   id             TEXT PRIMARY KEY NOT NULL,
   athlete_id     TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
   effective_from TEXT NOT NULL,
-  day_type       TEXT NOT NULL DEFAULT 'all' CHECK (day_type IN ('all','training','rest')),
+  applies_to     TEXT NOT NULL DEFAULT 'all' CHECK (applies_to IN ('all','training','rest','refeed','diet_break')),
   kcal           REAL,
   protein_g      REAL,
   carb_g         REAL,
   fat_g          REAL,
-  UNIQUE (athlete_id, effective_from, day_type)
+  UNIQUE (athlete_id, effective_from, applies_to)
 );
 
 -- ========== Posing 練習與比賽 ==========
@@ -305,6 +341,67 @@ CREATE TABLE competitions (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
+
+-- ========== 每週 Check-in 與備賽分析 ==========
+-- 腰圍與圍度存 body_measurements，皮脂存 skinfold_records，體脂與骨骼肌存 body_compositions，用日期對應
+CREATE TABLE weekly_checkins (
+  id                 TEXT PRIMARY KEY NOT NULL,
+  athlete_id         TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  week_of            TEXT NOT NULL,               -- 該週週一
+  checkin_date       TEXT NOT NULL,
+  conditioning_score INTEGER CHECK (conditioning_score BETWEEN 1 AND 5),
+  fullness_score     INTEGER CHECK (fullness_score BETWEEN 1 AND 5),
+  symmetry_score     INTEGER CHECK (symmetry_score BETWEEN 1 AND 5),
+  photo_trend        TEXT CHECK (photo_trend IN ('improved','same','worse')), -- 與上週照片相比，由人判斷
+  scored_by          TEXT CHECK (scored_by IN ('self','coach')),
+  lagging_areas_json TEXT NOT NULL DEFAULT '[]',
+  menstrual_status   TEXT,                        -- 敏感資料，只在 sex = 'F' 顯示，選填
+  coach_notes        TEXT,
+  created_at         TEXT NOT NULL,
+  updated_at         TEXT NOT NULL,
+  UNIQUE (athlete_id, week_of)
+);
+
+-- 照片只存在 App 私有目錄，資料庫只記路徑
+CREATE TABLE checkin_photos (
+  id                TEXT PRIMARY KEY NOT NULL,
+  weekly_checkin_id TEXT NOT NULL REFERENCES weekly_checkins(id) ON DELETE CASCADE,
+  pose_code         TEXT NOT NULL REFERENCES poses(code),
+  file_path         TEXT NOT NULL,
+  created_at        TEXT NOT NULL
+);
+
+-- 每則建議都保留當時的數據與規則編號
+CREATE TABLE prep_suggestions (
+  id                 TEXT PRIMARY KEY NOT NULL,
+  athlete_id         TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  week_of            TEXT NOT NULL,
+  rule_id            INTEGER NOT NULL,
+  rules_version      TEXT NOT NULL,
+  metrics_json       TEXT NOT NULL,
+  suggestion         TEXT NOT NULL,
+  needs_coach_review INTEGER NOT NULL DEFAULT 1 CHECK (needs_coach_review IN (0,1)),
+  safety_alert       INTEGER NOT NULL DEFAULT 0 CHECK (safety_alert IN (0,1)),
+  decision           TEXT CHECK (decision IN ('accepted','rejected','deferred')),
+  created_at         TEXT NOT NULL
+);
+CREATE INDEX idx_prep_suggestions_week ON prep_suggestions(athlete_id, week_of);
+
+-- ========== 備忘錄 ==========
+-- 一天可有多則。月曆直接依各表日期查詢，不另外建立月曆資料表
+CREATE TABLE memos (
+  id         TEXT PRIMARY KEY NOT NULL,
+  athlete_id TEXT NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  memo_date  TEXT NOT NULL,                       -- 預設輸入當天，可修改
+  body       TEXT NOT NULL CHECK (length(trim(body)) > 0),
+  source     TEXT NOT NULL DEFAULT 'coach' CHECK (source IN ('coach','self','other')),
+  category   TEXT NOT NULL DEFAULT 'general' CHECK (category IN ('training','nutrition','posing','recovery','concept','general')),
+  input_mode TEXT NOT NULL CHECK (input_mode IN ('manual','voice','shared_text')),
+  is_pinned  INTEGER NOT NULL DEFAULT 0 CHECK (is_pinned IN (0,1)),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX idx_memos_date ON memos(athlete_id, memo_date);
 
 -- ========== 語音 ==========
 CREATE TABLE voice_sessions (

@@ -1,0 +1,15 @@
+{
+  "version": "0.3-draft",
+  "red_flag_symptoms": {
+    "fainting": "昏倒",
+    "chest_pain": "胸痛",
+    "palpitations": "心悸",
+    "severe_dizziness": "嚴重頭暈",
+    "confusion": "意識混亂",
+    "breathing_difficulty": "呼吸困難"
+  },
+  "message": "請停止訓練並立即就醫。如果症狀嚴重，請撥打 119。",
+  "stops": ["減熱量", "加有氧", "Peak Week"],
+  "vital_thresholds": null,
+  "vital_thresholds_note": "血壓與安靜心率的警示門檻待醫療專業人員決定，決定前只顯示趨勢，不分級、不下結論"
+}
