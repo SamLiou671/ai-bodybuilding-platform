@@ -17,6 +17,7 @@
       "enum": null,
       "default": "today",
       "column": "body_measurements.record_date",
+      "required_when": null,
       "description": "沒有說日期時帶入今天，並在預覽表單標示"
     },
     {
@@ -30,6 +31,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.neck_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -43,6 +45,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.shoulder_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -56,6 +59,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.chest_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -69,6 +73,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.waist_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -82,6 +87,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.hip_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -95,6 +101,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.upper_arm_left_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -108,6 +115,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.upper_arm_right_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -121,6 +129,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.forearm_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -134,6 +143,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.thigh_left_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -147,6 +157,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.thigh_right_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -160,6 +171,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.calf_left_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -173,6 +185,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.calf_right_cm",
+      "required_when": null,
       "description": ""
     },
     {
@@ -186,6 +199,7 @@
       "enum": null,
       "default": null,
       "column": "body_measurements.wrist_cm",
+      "required_when": null,
       "description": ""
     }
   ]

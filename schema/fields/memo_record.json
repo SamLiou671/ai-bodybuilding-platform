@@ -1,0 +1,77 @@
+{
+  "intent": "memo_record",
+  "name": "備忘錄",
+  "version": 1,
+  "status": "draft",
+  "target_table": "memos",
+  "min_optional_fields": 0,
+  "fields": [
+    {
+      "id": "memo.date",
+      "name": "日期",
+      "type": "date",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": "today",
+      "column": "memos.memo_date",
+      "required_when": null,
+      "description": "沒有說日期時帶入今天，並在預覽表單標示"
+    },
+    {
+      "id": "memo.body",
+      "name": "內容",
+      "type": "text",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": null,
+      "column": "memos.body",
+      "required_when": null,
+      "description": "保留原話，AI 不得改寫、摘要或補充"
+    },
+    {
+      "id": "memo.source",
+      "name": "來源",
+      "type": "enum",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": [
+        "coach",
+        "self",
+        "other"
+      ],
+      "default": "coach",
+      "column": "memos.source",
+      "required_when": null,
+      "description": ""
+    },
+    {
+      "id": "memo.category",
+      "name": "分類",
+      "type": "enum",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": [
+        "training",
+        "nutrition",
+        "posing",
+        "recovery",
+        "concept",
+        "general"
+      ],
+      "default": "general",
+      "column": "memos.category",
+      "required_when": null,
+      "description": ""
+    }
+  ]
+}

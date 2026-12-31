@@ -17,6 +17,7 @@
       "enum": null,
       "default": "today",
       "column": "workout_sessions.session_date",
+      "required_when": null,
       "description": "沒有說日期時帶入今天，並在預覽表單標示"
     },
     {
@@ -30,6 +31,7 @@
       "enum": null,
       "default": null,
       "column": "workout_sessions.label",
+      "required_when": null,
       "description": "推、拉、腿等"
     },
     {
@@ -43,6 +45,7 @@
       "enum": null,
       "default": null,
       "column": "workout_sessions.duration_min",
+      "required_when": null,
       "description": ""
     },
     {
@@ -56,6 +59,7 @@
       "enum": null,
       "default": null,
       "column": "workout_sessions.overall_rpe",
+      "required_when": null,
       "description": ""
     },
     {
@@ -69,6 +73,7 @@
       "enum": null,
       "default": null,
       "column": "workout_sessions.notes",
+      "required_when": null,
       "description": ""
     }
   ]

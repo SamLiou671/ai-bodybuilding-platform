@@ -17,6 +17,7 @@
       "enum": null,
       "default": "today",
       "column": "workout_sessions.session_date",
+      "required_when": null,
       "description": "沒有說日期時帶入今天，並在預覽表單標示"
     },
     {
@@ -30,6 +31,7 @@
       "enum": "seed/exercises.csv",
       "default": null,
       "column": "exercise_entries.exercise_id",
+      "required_when": null,
       "description": "必須對應到已知動作；對不到就請使用者選擇或新增"
     },
     {
@@ -43,6 +45,7 @@
       "enum": null,
       "default": null,
       "column": "exercise_sets.weight_kg",
+      "required_when": null,
       "description": "徒手動作填 0"
     },
     {
@@ -56,6 +59,7 @@
       "enum": null,
       "default": null,
       "column": "exercise_sets.reps",
+      "required_when": null,
       "description": ""
     },
     {
@@ -69,6 +73,7 @@
       "enum": null,
       "default": null,
       "column": null,
+      "required_when": null,
       "description": "展開成 exercise_sets 的多列，不單獨存欄位"
     },
     {
@@ -82,6 +87,7 @@
       "enum": null,
       "default": null,
       "column": "exercise_entries.rir",
+      "required_when": null,
       "description": "整個動作一個值；「最後一組 RIR 2」存成 2"
     },
     {
@@ -95,6 +101,7 @@
       "enum": null,
       "default": null,
       "column": "exercise_entries.notes",
+      "required_when": null,
       "description": ""
     }
   ]

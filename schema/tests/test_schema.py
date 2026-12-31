@@ -6,20 +6,24 @@
 import csv
 import json
 import sqlite3
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "reference"))
+import calculations  # noqa: E402
+
 NOW = "2026-12-31T04:30:00Z"
 FIELD_KEYS = {"id", "name", "type", "unit", "required", "min", "max",
-              "enum", "default", "column", "description"}
+              "enum", "default", "column", "required_when", "description"}
 
 
 def build_db():
     db = sqlite3.connect(":memory:")
     db.executescript((ROOT / "database" / "001_initial.sql").read_text("utf-8"))
     db.execute("PRAGMA foreign_keys = ON")
-    for table in ("muscle_groups", "poses", "exercises"):
+    for table in ("muscle_groups", "poses", "exercises", "exercise_secondary_muscles"):
         with open(ROOT / "seed" / f"{table}.csv", encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 row = {k: (v or None) for k, v in row.items()}
@@ -70,7 +74,7 @@ class DatabaseTest(unittest.TestCase):
             self.add_entry("pending-1")
 
     def test_one_checkin_per_day(self):
-        sql = ("INSERT INTO daily_checkins (id,athlete_id,checkin_date,sleep_score,created_at,updated_at) "
+        sql = ("INSERT INTO daily_checkins (id,athlete_id,checkin_date,stress,created_at,updated_at) "
                "VALUES (?,'a1','2026-12-31',4,?,?)")
         self.db.execute(sql, ("c1", NOW, NOW))
         with self.assertRaises(sqlite3.IntegrityError):
@@ -88,6 +92,24 @@ class DatabaseTest(unittest.TestCase):
         self.db.execute("DELETE FROM athletes WHERE id='a1'")
         for table in ("workout_sessions", "exercise_entries", "exercise_sets"):
             self.assertEqual(self.db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0], 0)
+
+    def test_memos_allow_many_per_day_but_not_empty(self):
+        sql = ("INSERT INTO memos (id,athlete_id,memo_date,body,input_mode,created_at,updated_at) "
+               "VALUES (?,'a1','2026-12-31',?,'voice',?,?)")
+        self.db.execute(sql, ("m1", "肩胛先下沉再拉", NOW, NOW))
+        self.db.execute(sql, ("m2", "碳水放在練腿日", NOW, NOW))
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(sql, ("m3", "  ", NOW, NOW))
+
+    def test_watch_score_missing_is_null_not_zero(self):
+        self.db.execute("INSERT INTO daily_checkins (id,athlete_id,checkin_date,created_at,updated_at) "
+                        "VALUES ('c1','a1','2026-12-31',?,?)", (NOW, NOW))
+        self.assertIsNone(self.db.execute("SELECT watch_sleep_score FROM daily_checkins").fetchone()[0])
+
+    def test_secondary_muscle_differs_from_primary(self):
+        rows = self.db.execute("SELECT e.id FROM exercises e JOIN exercise_secondary_muscles s "
+                               "ON s.exercise_id = e.id AND s.muscle_group_code = e.muscle_group_code").fetchall()
+        self.assertEqual(rows, [])
 
     def test_no_secret_columns(self):
         for (table,) in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
@@ -124,6 +146,43 @@ class FieldSchemaTest(unittest.TestCase):
                 table, column = field["column"].split(".")
                 cols = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
                 self.assertIn(column, cols, field["column"])
+
+
+class CalculationTest(unittest.TestCase):
+    cases = json.loads((ROOT / "reference" / "cases.json").read_text("utf-8"))
+
+    def check(self, actual, expected):
+        if expected is None:
+            self.assertIsNone(actual)
+        else:
+            self.assertAlmostEqual(actual, expected, places=3)
+
+    def test_sleep_score(self):
+        for case in self.cases["sleep_score"]:
+            score, source = calculations.sleep_score(**case["in"])
+            self.check(score, case["out"])
+            self.assertEqual(source, case["source"])
+
+    def test_other_formulas(self):
+        for name in ("recovery_score", "legacy_stress", "e1rm", "weight_change_pct"):
+            for case in self.cases[name]:
+                with self.subTest(name=name, case=case):
+                    self.check(getattr(calculations, name)(*case["in"]), case["out"])
+
+    def test_sleep_hours_curve(self):
+        for hours, points in ((2, 0), (3, 0), (6.5, 80), (7.5, 100), (8.5, 100), (12, 45), (14, 45)):
+            self.assertAlmostEqual(calculations.hours_points(hours), points)
+
+    def test_sleep_longer_than_time_in_bed_is_rejected(self):
+        with self.assertRaises(ValueError):
+            calculations.sleep_score(self_rating=3, hours=8, in_bed_hours=7)
+
+
+class RuleTest(unittest.TestCase):
+    def test_rules_are_ordered_and_safety_is_first(self):
+        rules = json.loads((ROOT / "rules" / "prep_rules.json").read_text("utf-8"))["rules"]
+        self.assertEqual([x["id"] for x in rules], list(range(1, 10)))
+        self.assertEqual([x["id"] for x in rules if x["safety_alert"]], [1])
 
 
 if __name__ == "__main__":

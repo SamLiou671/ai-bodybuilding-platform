@@ -7,8 +7,11 @@
 | `database/001_initial.sql` | SQLite 資料表 |
 | `fields/registry.json` | 語音意圖清單與優先順序 |
 | `fields/{intent}.json` | 每個意圖的欄位：型別、單位、範圍、必填、對應的資料表欄位 |
-| `seed/*.csv` | 10 類肌群、14 個姿勢、35 個動作 |
-| `tests/` | 檢查以上三者是否一致 |
+| `rules/prep_rules.json` | 備賽判斷順序與可調整的門檻 |
+| `rules/safety.json` | 警示症狀與就醫提醒文字 |
+| `reference/` | 計算公式的參考程式與核對案例 |
+| `seed/*.csv` | 10 類肌群、14 個姿勢、35 個動作、次要肌群 |
+| `tests/` | 檢查以上內容是否一致 |
 
 ## 執行測試
 
@@ -34,11 +37,13 @@ python -m unittest discover -s schema/tests -v
 
 | 群組 | 資料表 |
 |---|---|
-| 選手與參考 | `athletes`、`muscle_groups`、`exercises`、`poses` |
+| 選手與參考 | `athletes`、`muscle_groups`、`exercises`、`exercise_secondary_muscles`、`poses` |
 | 訓練 | `workout_sessions` → `exercise_entries` → `exercise_sets` |
 | 身體 | `body_compositions`、`body_measurements`、`skinfold_records` |
-| 恢復與健康 | `daily_checkins`、`recovery_metrics`、`vital_records`、`water_response_records` |
+| 恢復與健康 | `daily_checkins` → `daily_symptoms`、`recovery_metrics`、`vital_records`、`water_response_records` |
 | 營養 | `foods`、`food_portions`、`meals` → `meal_items`、`daily_nutrition_totals`、`nutrition_targets` |
+| 每週與備賽 | `weekly_checkins` → `checkin_photos`、`prep_suggestions` |
+| 備忘錄 | `memos` |
 | Posing 與比賽 | `posing_practices`、`competitions` |
 | 語音 | `voice_sessions` → `voice_transcripts`、`voice_parsed_records` → `voice_confirmation_logs`、`provider_preferences` |
 | 匯入 | `import_batches` → `import_id_map` |

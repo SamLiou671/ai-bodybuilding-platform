@@ -1,0 +1,25 @@
+{
+  "sleep_score": [
+    {"in": {"watch": 75}, "out": 4.0, "source": "watch"},
+    {"in": {"self_rating": 3, "hours": 6.5, "in_bed_hours": 7.6470588}, "out": 3.8125, "source": "self_full"},
+    {"in": {"self_rating": 3, "hours": 6.5}, "out": 3.5455, "source": "self_basic"},
+    {"in": {"self_rating": 5, "hours": 8}, "out": 5.0, "source": "self_basic"},
+    {"in": {"watch": 40, "self_rating": 2, "hours": 6.2}, "out": 2.6, "source": "watch"},
+    {"in": {"self_rating": 3}, "out": null, "source": null},
+    {"in": {"hours": 7}, "out": null, "source": null}
+  ],
+  "recovery_score": [
+    {"in": [4.0, 4, 3], "out": 3.0},
+    {"in": [2.6, 4, 3], "out": 2.5333},
+    {"in": [null, 4, 3], "out": null}
+  ],
+  "legacy_stress": [
+    {"in": [1], "out": 1}, {"in": [2], "out": 1}, {"in": [7], "out": 4}, {"in": [10], "out": 5}
+  ],
+  "e1rm": [
+    {"in": [90, 15, 2], "out": 141.0}, {"in": [60, 10, 1], "out": 82.0}
+  ],
+  "weight_change_pct": [
+    {"in": [79.04, 80.0], "out": -1.2}
+  ]
+}

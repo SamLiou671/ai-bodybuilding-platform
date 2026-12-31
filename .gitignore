@@ -52,7 +52,9 @@ secrets/
 /exports/*
 !/exports/.gitkeep
 
-# 錄音與影片
+# 錄音、影片與體態照片
+/photos/
+*.heic
 *.wav
 *.m4a
 *.mp3

@@ -17,6 +17,7 @@
       "enum": null,
       "default": "today",
       "column": "posing_practices.practice_date",
+      "required_when": null,
       "description": "沒有說日期時帶入今天，並在預覽表單標示"
     },
     {
@@ -30,6 +31,7 @@
       "enum": "seed/poses.csv",
       "default": null,
       "column": "posing_practices.pose_code",
+      "required_when": null,
       "description": ""
     },
     {
@@ -43,6 +45,7 @@
       "enum": null,
       "default": null,
       "column": "posing_practices.duration_min",
+      "required_when": null,
       "description": ""
     },
     {
@@ -56,6 +59,7 @@
       "enum": null,
       "default": null,
       "column": "posing_practices.recording_count",
+      "required_when": null,
       "description": ""
     },
     {
@@ -69,6 +73,7 @@
       "enum": null,
       "default": null,
       "column": "posing_practices.notes",
+      "required_when": null,
       "description": "主觀紀錄，不能取代影片分析"
     }
   ]
