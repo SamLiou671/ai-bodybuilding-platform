@@ -178,11 +178,32 @@ class CalculationTest(unittest.TestCase):
             calculations.sleep_score(self_rating=3, hours=8, in_bed_hours=7)
 
 
+class ReminderTest(unittest.TestCase):
+    def test_items_point_to_real_columns(self):
+        db = build_db()
+        self.addCleanup(db.close)
+        items = json.loads((ROOT / "rules" / "reminders.json").read_text("utf-8"))["items"]
+        self.assertEqual(len({i["code"] for i in items}), len(items))
+        for item in items:
+            cols = {r[1] for r in db.execute(f"PRAGMA table_info({item['table']})")}
+            self.assertIn(item["date_column"], cols, item["code"])
+            self.assertIn(item["slot"], ("morning", "evening"))
+
+    def test_same_item_cannot_be_skipped_twice_a_day(self):
+        db = build_db()
+        self.addCleanup(db.close)
+        sql = "INSERT INTO reminder_skips VALUES ('a1','2026-12-31','workout',?)"
+        db.execute(sql, (NOW,))
+        with self.assertRaises(sqlite3.IntegrityError):
+            db.execute(sql, (NOW,))
+
+
 class RuleTest(unittest.TestCase):
     def test_rules_are_ordered_and_safety_is_first(self):
         rules = json.loads((ROOT / "rules" / "prep_rules.json").read_text("utf-8"))["rules"]
         self.assertEqual([x["id"] for x in rules], list(range(1, 10)))
         self.assertEqual([x["id"] for x in rules if x["safety_alert"]], [1])
+        self.assertEqual([x["id"] for x in rules if x.get("enabled") is False], [8])
 
 
 if __name__ == "__main__":

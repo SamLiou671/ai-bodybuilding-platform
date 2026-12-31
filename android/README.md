@@ -15,6 +15,7 @@ Android App（Kotlin、Jetpack Compose、Room），最低支援 Android 9（API 
 | `posing` | Posing 紀錄，之後加入影片分析 |
 | `periodization` | 週期、課表、比賽、每週 Check-in、備賽分析 |
 | `memo` | 備忘錄 |
+| `reminder` | 當天未完成清單與本機通知 |
 | `calendar` | 月曆、單日紀錄；只讀取，不存資料 |
 | `import_export` | 舊資料匯入、CSV 匯出 |
 
