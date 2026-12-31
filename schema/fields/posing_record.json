@@ -1,0 +1,75 @@
+{
+  "intent": "posing_record",
+  "name": "Posing 練習",
+  "version": 1,
+  "status": "draft",
+  "target_table": "posing_practices",
+  "min_optional_fields": 0,
+  "fields": [
+    {
+      "id": "posing.date",
+      "name": "日期",
+      "type": "date",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": "today",
+      "column": "posing_practices.practice_date",
+      "description": "沒有說日期時帶入今天，並在預覽表單標示"
+    },
+    {
+      "id": "posing.pose",
+      "name": "姿勢",
+      "type": "reference",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": "seed/poses.csv",
+      "default": null,
+      "column": "posing_practices.pose_code",
+      "description": ""
+    },
+    {
+      "id": "posing.duration",
+      "name": "練習時間",
+      "type": "decimal",
+      "unit": "min",
+      "required": false,
+      "min": 0,
+      "max": 300,
+      "enum": null,
+      "default": null,
+      "column": "posing_practices.duration_min",
+      "description": ""
+    },
+    {
+      "id": "posing.recording_count",
+      "name": "錄影次數",
+      "type": "integer",
+      "unit": "count",
+      "required": false,
+      "min": 0,
+      "max": 100,
+      "enum": null,
+      "default": null,
+      "column": "posing_practices.recording_count",
+      "description": ""
+    },
+    {
+      "id": "posing.notes",
+      "name": "備註",
+      "type": "text",
+      "unit": null,
+      "required": false,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": null,
+      "column": "posing_practices.notes",
+      "description": "主觀紀錄，不能取代影片分析"
+    }
+  ]
+}

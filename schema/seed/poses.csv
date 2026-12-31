@@ -1,0 +1,15 @@
+code,name_en,sort_order
+front_position,Front Position,1
+quarter_turn_right_1,Quarter Turn Right (1),2
+quarter_turn_back,Quarter Turn Back,3
+quarter_turn_right_2,Quarter Turn Right (2),4
+front_double_biceps,Front Double Biceps,5
+front_lat_spread,Front Lat Spread,6
+side_chest,Side Chest,7
+back_double_biceps,Back Double Biceps,8
+back_lat_spread,Back Lat Spread,9
+side_triceps,Side Triceps,10
+vacuum_pose,Vacuum Pose,11
+abdominals_and_thighs,Abdominals and Thighs,12
+classic_pose,Classic Pose of Athlete's Choice,13
+individual_routine,Individual Routine,14

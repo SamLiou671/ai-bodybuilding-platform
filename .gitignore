@@ -33,3 +33,34 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# ---- AI 健美管理平台 ----
+# 金鑰與環境設定
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+secrets/
+
+# 個人健康資料、備份與本機資料庫
+*.db
+*.sqlite
+*.sqlite3
+*-backup*.json
+/private/
+/exports/*
+!/exports/.gitkeep
+
+# 錄音與影片
+*.wav
+*.m4a
+*.mp3
+*.mp4
+*.mov
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

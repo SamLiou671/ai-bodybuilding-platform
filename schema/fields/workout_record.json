@@ -1,0 +1,75 @@
+{
+  "intent": "workout_record",
+  "name": "訓練紀錄",
+  "version": 1,
+  "status": "draft",
+  "target_table": "workout_sessions",
+  "min_optional_fields": 1,
+  "fields": [
+    {
+      "id": "workout.date",
+      "name": "日期",
+      "type": "date",
+      "unit": null,
+      "required": true,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": "today",
+      "column": "workout_sessions.session_date",
+      "description": "沒有說日期時帶入今天，並在預覽表單標示"
+    },
+    {
+      "id": "workout.label",
+      "name": "課表名稱",
+      "type": "text",
+      "unit": null,
+      "required": false,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": null,
+      "column": "workout_sessions.label",
+      "description": "推、拉、腿等"
+    },
+    {
+      "id": "workout.duration",
+      "name": "訓練時間",
+      "type": "integer",
+      "unit": "min",
+      "required": false,
+      "min": 0,
+      "max": 600,
+      "enum": null,
+      "default": null,
+      "column": "workout_sessions.duration_min",
+      "description": ""
+    },
+    {
+      "id": "workout.rpe",
+      "name": "整體 RPE",
+      "type": "decimal",
+      "unit": null,
+      "required": false,
+      "min": 1,
+      "max": 10,
+      "enum": null,
+      "default": null,
+      "column": "workout_sessions.overall_rpe",
+      "description": ""
+    },
+    {
+      "id": "workout.notes",
+      "name": "備註",
+      "type": "text",
+      "unit": null,
+      "required": false,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": null,
+      "column": "workout_sessions.notes",
+      "description": ""
+    }
+  ]
+}

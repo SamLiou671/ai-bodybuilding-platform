@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "intents": [
+    {
+      "intent": "exercise_record",
+      "name": "單一動作紀錄",
+      "priority": "P1",
+      "schema": "exercise_record.json"
+    },
+    {
+      "intent": "workout_record",
+      "name": "訓練紀錄",
+      "priority": "P1",
+      "schema": "workout_record.json"
+    },
+    {
+      "intent": "body_composition",
+      "name": "體組成",
+      "priority": "P1",
+      "schema": "body_composition.json"
+    },
+    {
+      "intent": "body_measurement",
+      "name": "身體測量",
+      "priority": "P1",
+      "schema": "body_measurement.json"
+    },
+    {
+      "intent": "daily_checkin",
+      "name": "每日狀態",
+      "priority": "P1",
+      "schema": "daily_checkin.json"
+    },
+    {
+      "intent": "nutrition_record",
+      "name": "飲食紀錄",
+      "priority": "P1",
+      "schema": "nutrition_record.json"
+    },
+    {
+      "intent": "posing_record",
+      "name": "Posing 練習",
+      "priority": "P1",
+      "schema": "posing_record.json"
+    },
+    {
+      "intent": "periodization",
+      "name": "週期規劃",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "training_goal",
+      "name": "訓練目標",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "competition_record",
+      "name": "比賽紀錄",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "data_query",
+      "name": "查詢資料",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "data_update",
+      "name": "修改資料",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "data_export",
+      "name": "匯出資料",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "recovery_metric",
+      "name": "睡眠時數、心率、HRV、痠痛",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "vital_record",
+      "name": "血壓、血氧",
+      "priority": "P2",
+      "schema": null
+    },
+    {
+      "intent": "water_response",
+      "name": "排水反應",
+      "priority": "P2",
+      "schema": null
+    }
+  ]
+}
