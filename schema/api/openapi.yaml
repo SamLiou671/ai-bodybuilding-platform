@@ -1,0 +1,343 @@
+openapi: 3.1.0
+info:
+  title: AI 健美管理平台 後端 API
+  version: 0.1.0
+  description: |
+    只做兩件事：語音轉文字、文字轉欄位。不保存音訊、文字與解析結果。
+    草稿，尚未實作。說明見 docs/10_api_specification.md。
+servers:
+  - url: https://api.example.invalid/api/v1
+    description: 佔位網址，部署時決定
+security:
+  - bearerAuth: []
+tags:
+  - name: voice
+  - name: system
+paths:
+  /voice/transcribe:
+    post:
+      tags: [voice]
+      operationId: transcribe
+      summary: 音訊轉文字
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [audio, provider]
+              properties:
+                audio:
+                  type: string
+                  contentMediaType: application/octet-stream
+                  description: 最長 55 秒、最大 5 MB。格式在語音測試後決定
+                provider:
+                  $ref: '#/components/schemas/ProviderName'
+                language:
+                  type: string
+                  default: cmn-Hant-TW
+                hints:
+                  type: string
+                  description: 提高辨識率的詞，JSON 字串陣列，最多 500 個。不可放健康資料
+      responses:
+        '200':
+          description: 轉錄完成。文字可能是空字串，代表沒有聽到內容
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transcript'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/LimitReached'}
+        '502': {$ref: '#/components/responses/ProviderError'}
+        '504': {$ref: '#/components/responses/ProviderTimeout'}
+  /voice/parse:
+    post:
+      tags: [voice]
+      operationId: parse
+      summary: 文字轉欄位；附上 pending_record 時為語音更正
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ParseRequest'
+      responses:
+        '200':
+          description: 解析完成。內容仍需手機驗證與使用者確認
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParseResponse'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '409': {$ref: '#/components/responses/SchemaMismatch'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/LimitReached'}
+        '502': {$ref: '#/components/responses/ProviderError'}
+        '504': {$ref: '#/components/responses/ProviderTimeout'}
+  /voice/schema/{intent}:
+    get:
+      tags: [voice]
+      operationId: getSchema
+      summary: 取得一個意圖的欄位 Schema
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - name: intent
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Intent'
+      responses:
+        '200':
+          description: 內容與 schema/fields/{intent}.json 相同
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [intent, version, fields]
+                properties:
+                  intent: {$ref: '#/components/schemas/Intent'}
+                  version: {type: integer}
+                  fields:
+                    type: array
+                    items: {type: object}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /voice/validate:
+    post:
+      tags: [voice]
+      operationId: validate
+      summary: 檢查一筆紀錄是否符合 Schema；供測試與其他用戶端使用
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [schema_version, record]
+              properties:
+                schema_version: {type: integer}
+                record: {$ref: '#/components/schemas/Record'}
+      responses:
+        '200':
+          description: 檢查完成。不合格也回傳 200，結果在 status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResult'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '409': {$ref: '#/components/responses/SchemaMismatch'}
+  /providers:
+    get:
+      tags: [system]
+      operationId: listProviders
+      summary: 可用的服務，以及各會收到什麼資料
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: 服務清單
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [providers]
+                properties:
+                  providers:
+                    type: array
+                    items: {$ref: '#/components/schemas/Provider'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /health:
+    get:
+      tags: [system]
+      operationId: health
+      summary: 服務是否正常
+      security: []
+      responses:
+        '200':
+          description: 正常
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {const: ok}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 憑證的取得方式在 Phase 3 決定
+  parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: 手機產生的 UUID，用來對照紀錄檔。重試時用新的
+      schema: {type: string, format: uuid}
+  schemas:
+    ProviderName:
+      type: string
+      description: 可用的名稱由 GET /providers 提供
+      examples: [google_speech]
+    Intent:
+      type: string
+      enum:
+        - exercise_record
+        - workout_record
+        - body_composition
+        - body_measurement
+        - daily_checkin
+        - memo_record
+        - nutrition_record
+        - posing_record
+    Transcript:
+      type: object
+      required: [text, language, provider, audio_seconds]
+      properties:
+        text: {type: string}
+        language: {type: string}
+        provider: {$ref: '#/components/schemas/ProviderName'}
+        audio_seconds: {type: number, minimum: 0}
+    ParseRequest:
+      type: object
+      additionalProperties: false
+      required: [text, provider, local_date, timezone, schema_version]
+      properties:
+        text: {type: string, minLength: 1, maxLength: 2000}
+        provider: {$ref: '#/components/schemas/ProviderName'}
+        local_date: {type: string, format: date}
+        timezone: {type: string, examples: [Asia/Taipei]}
+        schema_version: {type: integer}
+        intent:
+          description: 使用者手動改選意圖時才附上
+          $ref: '#/components/schemas/Intent'
+        custom_exercises:
+          type: array
+          maxItems: 200
+          description: 使用者自訂的動作名稱
+          items: {type: string, maxLength: 80}
+        pending_record:
+          description: 語音更正時，附上目前這一筆
+          $ref: '#/components/schemas/Record'
+    ParseResponse:
+      type: object
+      required: [action, records, unsupported, provider, schema_version]
+      properties:
+        action:
+          type: string
+          enum: [create, update, cancel, none]
+          description: |
+            create 新紀錄；update 只含要改的欄位；cancel 取消目前這筆；none 沒有可用內容。
+            update 與 cancel 只會在附上 pending_record 時出現
+        records:
+          type: array
+          maxItems: 20
+          items: {$ref: '#/components/schemas/Record'}
+        unsupported:
+          type: array
+          description: 尚未支援的段落，App 告知使用者並保留文字
+          items:
+            type: object
+            required: [source_text]
+            properties:
+              source_text: {type: string}
+              intent: {type: ['string', 'null']}
+        provider: {$ref: '#/components/schemas/ProviderName'}
+        schema_version: {type: integer}
+    Record:
+      type: object
+      additionalProperties: false
+      required: [intent, source_text, fields]
+      properties:
+        intent: {$ref: '#/components/schemas/Intent'}
+        source_text: {type: string, description: 對應的原話，必須是輸入文字中的一段}
+        fields:
+          type: array
+          items: {$ref: '#/components/schemas/FieldValue'}
+    FieldValue:
+      type: object
+      additionalProperties: false
+      required: [field, value, unit, group]
+      properties:
+        field:
+          type: string
+          pattern: '^[a-z]+\.[a-z_]+$'
+          description: 必須是 schema/fields 裡的欄位代碼
+        value:
+          type: [string, number, boolean, array]
+          items: {type: string}
+        unit:
+          type: ['string', 'null']
+          description: 使用者說的單位；沒說則為 null。換算由手機進行
+        group: {type: integer, minimum: 1, description: 可重複欄位的組別}
+    ValidationResult:
+      type: object
+      required: [status, missing_fields, issues]
+      properties:
+        status: {type: string, enum: [valid, incomplete, invalid]}
+        missing_fields:
+          type: array
+          items: {type: string}
+        issues:
+          type: array
+          items:
+            type: object
+            required: [field, code]
+            properties:
+              field: {type: string}
+              code: {type: string, enum: [unknown_field, wrong_type, out_of_range, not_in_list, unknown_unit]}
+    Provider:
+      type: object
+      required: [name, capability, enabled, receives, processing_region]
+      properties:
+        name: {$ref: '#/components/schemas/ProviderName'}
+        capability: {type: string, enum: [transcription, parsing]}
+        enabled: {type: boolean}
+        receives:
+          type: array
+          items: {type: string, enum: [audio, text, field_schema, pending_record]}
+        processing_region: {type: ['string', 'null'], description: 不確定時為 null}
+        max_audio_seconds: {type: ['integer', 'null']}
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, retryable, request_id]
+          properties:
+            code: {type: string}
+            message: {type: string, description: 可直接顯示的繁體中文，不含使用者內容}
+            retryable: {type: boolean}
+            request_id: {type: string}
+            retry_after_seconds: {type: ['integer', 'null']}
+  responses:
+    BadRequest: &error
+      description: 請求格式錯誤（invalid_request）
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unauthorized: {<<: *error, description: 沒有憑證或已失效（unauthorized）}
+    NotFound: {<<: *error, description: 沒有這個意圖（unknown_intent）}
+    SchemaMismatch: {<<: *error, description: App 的 Schema 版本不支援（schema_version_unsupported）}
+    TooLarge: {<<: *error, description: 音檔太大或太長（audio_too_large）}
+    UnsupportedMedia: {<<: *error, description: 音檔格式不支援（audio_format_unsupported）}
+    Unprocessable: {<<: *error, description: 內容無法處理，或 AI 拒絕回答（unprocessable、provider_refused）}
+    LimitReached: {<<: *error, description: 超過每日用量（limit_reached）}
+    ProviderError: {<<: *error, description: AI 服務失敗或回傳格式錯誤（provider_error）}
+    ProviderTimeout: {<<: *error, description: AI 服務逾時（provider_timeout）}

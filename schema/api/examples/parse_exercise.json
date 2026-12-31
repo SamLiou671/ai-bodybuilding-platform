@@ -1,0 +1,60 @@
+{
+  "description": "單一動作",
+  "request": {
+    "text": "今天上斜史密斯臥推六十公斤，十下三組，最後一組 RIR 一。",
+    "provider": "claude",
+    "local_date": "2026-12-31",
+    "timezone": "Asia/Taipei",
+    "schema_version": 1
+  },
+  "response": {
+    "action": "create",
+    "records": [
+      {
+        "intent": "exercise_record",
+        "source_text": "今天上斜史密斯臥推六十公斤，十下三組，最後一組 RIR 一",
+        "fields": [
+          {
+            "field": "exercise.date",
+            "value": "2026-12-31",
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "exercise.name",
+            "value": "incline_smith_machine_press",
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "exercise.weight",
+            "value": 60,
+            "unit": "kg",
+            "group": 1
+          },
+          {
+            "field": "exercise.reps",
+            "value": 10,
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "exercise.sets",
+            "value": 3,
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "exercise.rir",
+            "value": 1,
+            "unit": null,
+            "group": 1
+          }
+        ]
+      }
+    ],
+    "unsupported": [],
+    "provider": "claude",
+    "schema_version": 1
+  }
+}

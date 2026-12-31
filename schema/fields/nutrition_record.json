@@ -54,6 +54,34 @@
       "description": "對應食物資料庫；查不到就新增自訂食物"
     },
     {
+      "id": "nutrition.portion_count",
+      "name": "份數",
+      "type": "decimal",
+      "unit": null,
+      "required": false,
+      "min": 0.1,
+      "max": 100,
+      "enum": null,
+      "default": null,
+      "column": null,
+      "required_when": null,
+      "description": "例如「兩碗」的 2；不單獨儲存"
+    },
+    {
+      "id": "nutrition.portion_label",
+      "name": "份量單位",
+      "type": "text",
+      "unit": null,
+      "required": false,
+      "min": null,
+      "max": null,
+      "enum": null,
+      "default": null,
+      "column": null,
+      "required_when": null,
+      "description": "例如「碗」「份」。App 用使用者自訂的克數換算；沒設定過就請使用者填克數"
+    },
+    {
       "id": "nutrition.grams",
       "name": "份量",
       "type": "decimal",

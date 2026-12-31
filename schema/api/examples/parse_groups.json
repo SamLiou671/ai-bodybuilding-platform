@@ -1,0 +1,66 @@
+{
+  "description": "每組重量不同，用 group 區分",
+  "request": {
+    "text": "深蹲第一組一百公斤八下，後兩組九十公斤十下",
+    "provider": "claude",
+    "local_date": "2026-12-31",
+    "timezone": "Asia/Taipei",
+    "schema_version": 1
+  },
+  "response": {
+    "action": "create",
+    "records": [
+      {
+        "intent": "exercise_record",
+        "source_text": "深蹲第一組一百公斤八下，後兩組九十公斤十下",
+        "fields": [
+          {
+            "field": "exercise.name",
+            "value": "barbell_squat",
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "exercise.weight",
+            "value": 100,
+            "unit": "kg",
+            "group": 1
+          },
+          {
+            "field": "exercise.reps",
+            "value": 8,
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "exercise.sets",
+            "value": 1,
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "exercise.weight",
+            "value": 90,
+            "unit": "kg",
+            "group": 2
+          },
+          {
+            "field": "exercise.reps",
+            "value": 10,
+            "unit": null,
+            "group": 2
+          },
+          {
+            "field": "exercise.sets",
+            "value": 2,
+            "unit": null,
+            "group": 2
+          }
+        ]
+      }
+    ],
+    "unsupported": [],
+    "provider": "claude",
+    "schema_version": 1
+  }
+}

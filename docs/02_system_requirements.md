@@ -2,7 +2,7 @@
 
 - 階段：Phase 1 需求分析
 - 日期：2026-12-31
-- 狀態：草稿，待確認
+- 狀態：已確認（2026-12-31）
 - 相關文件：[功能需求](03_functional_requirements.md)、[非功能需求](04_non_functional_requirements.md)、[使用案例](05_use_cases.md)、[資料流程](06_data_flow.md)
 
 ## 1. 要解決的問題

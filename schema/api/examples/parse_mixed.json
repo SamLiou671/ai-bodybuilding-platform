@@ -1,0 +1,71 @@
+{
+  "description": "一段話有兩筆紀錄，另有一段不支援",
+  "request": {
+    "text": "午餐吃了一碗白飯，教練說拉背時肩胛先下沉，上週平均體重多少",
+    "provider": "claude",
+    "local_date": "2026-12-31",
+    "timezone": "Asia/Taipei",
+    "schema_version": 1
+  },
+  "response": {
+    "action": "create",
+    "records": [
+      {
+        "intent": "nutrition_record",
+        "source_text": "午餐吃了一碗白飯",
+        "fields": [
+          {
+            "field": "nutrition.meal_type",
+            "value": "lunch",
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "nutrition.food",
+            "value": "白飯",
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "nutrition.portion_count",
+            "value": 1,
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "nutrition.portion_label",
+            "value": "碗",
+            "unit": null,
+            "group": 1
+          }
+        ]
+      },
+      {
+        "intent": "memo_record",
+        "source_text": "教練說拉背時肩胛先下沉",
+        "fields": [
+          {
+            "field": "memo.source",
+            "value": "coach",
+            "unit": null,
+            "group": 1
+          },
+          {
+            "field": "memo.category",
+            "value": "training",
+            "unit": null,
+            "group": 1
+          }
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "source_text": "上週平均體重多少",
+        "intent": "data_query"
+      }
+    ],
+    "provider": "claude",
+    "schema_version": 1
+  }
+}

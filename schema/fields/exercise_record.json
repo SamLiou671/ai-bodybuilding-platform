@@ -5,6 +5,11 @@
   "status": "draft",
   "target_table": "exercise_entries",
   "min_optional_fields": 0,
+  "repeating": [
+    "exercise.weight",
+    "exercise.reps",
+    "exercise.sets"
+  ],
   "fields": [
     {
       "id": "exercise.date",
