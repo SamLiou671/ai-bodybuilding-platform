@@ -1,7 +1,7 @@
 <!-- 由 scripts/gen_data_docs.py 產生，請勿直接編輯 -->
 # 09 資料字典
 
-- 階段：Phase 2 系統設計 · 狀態：草稿，待確認
+- 階段：Phase 2 系統設計 · 狀態：已確認（2027-01-01）
 - 由 `schema/` 產生。修改資料結構後執行 `python scripts/gen_data_docs.py`
 
 ## 共通規則

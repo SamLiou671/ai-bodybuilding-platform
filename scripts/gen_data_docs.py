@@ -149,7 +149,7 @@ HEADER = "<!-- 由 scripts/gen_data_docs.py 產生，請勿直接編輯 -->\n"
 
 def build_erd(tables):
     out = [HEADER + "# 08 資料庫 ERD", "",
-           "- 階段：Phase 2 系統設計 · 狀態：草稿，待確認",
+           "- 階段：Phase 2 系統設計 · 狀態：已確認（2027-01-01）",
            "- 來源：[`schema/database/001_initial.sql`](../schema/database/001_initial.sql)，由程式產生",
            f"- 共 {len(tables)} 張資料表，欄位說明見[資料字典](09_data_dictionary.md)", "",
            "## 1. 總覽", "", overview(tables), "",
@@ -175,7 +175,7 @@ def build_erd(tables):
 
 def build_dictionary(tables):
     out = [HEADER + "# 09 資料字典", "",
-           "- 階段：Phase 2 系統設計 · 狀態：草稿，待確認",
+           "- 階段：Phase 2 系統設計 · 狀態：已確認（2027-01-01）",
            "- 由 `schema/` 產生。修改資料結構後執行 `python scripts/gen_data_docs.py`", "",
            "## 共通規則", "",
            "| 項目 | 規則 |", "|---|---|",

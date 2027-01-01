@@ -1,6 +1,6 @@
 # 10 API 規格
 
-- 階段：Phase 2 系統設計 · 日期：2026-12-31 · 狀態：草稿，待確認，尚未實作
+- 階段：Phase 2 系統設計 · 日期：2026-12-31 · 狀態：已確認（2027-01-01），尚未實作
 - 完整格式：[`schema/api/openapi.yaml`](../schema/api/openapi.yaml)，範例：[`schema/api/examples/`](../schema/api/examples/)
 - 這份說明用途與規則；格式不一致時，以 `openapi.yaml` 為準
 
@@ -30,7 +30,7 @@
 | 項目 | 規則 |
 |---|---|
 | 傳輸 | 只接受 HTTPS |
-| 憑證 | `Authorization: Bearer …`，取得方式在 Phase 3 決定 |
+| 憑證 | `Authorization: Bearer …`，內容是手機的連線碼，見[安全設計](15_security.md) |
 | 對照編號 | 每次請求帶 `X-Request-Id`（UUID），重試時用新的 |
 | Schema 版本 | `schema_version` 是 `registry.json` 的版本。後端不支援時回傳 409，請使用者更新 App |
 | 未知欄位 | 請求有多餘欄位時回傳 400 |

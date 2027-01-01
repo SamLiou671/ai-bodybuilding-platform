@@ -2,7 +2,7 @@
 
 AI Bodybuilding Performance Platform：給健美選手使用的 Android App。用一段話完成紀錄，並在同一個地方看訓練、飲食和恢復的關係。
 
-**目前狀態：Phase 0、Phase 1 已確認，Phase 2 系統設計草稿等待確認。** 這裡有需求、設計、資料結構和規則，還沒有 App 程式碼。
+**目前狀態：Phase 0 到 Phase 2 已確認，Phase 3 技術設計草稿等待確認。** 這裡有需求、設計、資料結構和規則，還沒有 App 程式碼。
 
 ## 目錄
 
@@ -190,8 +190,8 @@ docker/       部署設定
 |---|---|---|
 | Phase 0 | 專案啟動 | 已確認（2026-12-31） |
 | Phase 1 | 需求分析 | 已確認（2026-12-31） |
-| Phase 2 | 系統設計 | 草稿完成，待確認 |
-| Phase 3 | 技術設計 | 未開始 |
+| Phase 2 | 系統設計 | 已確認（2027-01-01） |
+| Phase 3 | 技術設計 | 草稿完成，待確認 |
 | Phase 4 | 分模組實作 | 未開始 |
 | Phase 5 | 測試與部署 | 未開始 |
 
@@ -218,10 +218,10 @@ python -m unittest discover -s schema/tests -v
 
 ## 待確認
 
-- [ ] 第一版底部導覽改為：首頁、紀錄、語音、恢復、月曆
-- [ ] 每日狀態可以分次填，沒填齊也能先存
-- [ ] 單次錄音最長 55 秒
-- [ ] 語音測試時，音訊會送到 Google 美國區域處理
+- [ ] App 用連線碼連到後端，第一版不做帳號登入
+- [ ] 備份檔一定要設密碼；忘記密碼無法還原
+- [ ] 開發順序：先手動紀錄與備份，最後才做語音
+- [ ] 後端每日用量上限、每月費用估算
 - [ ] 非功能需求中的建議值（效能、逾時、準確度）
 - [ ] 「下週開始」換算成下週一
 - [ ] 舊系統的「放後」血壓匯入到「運動後」
@@ -233,6 +233,10 @@ python -m unittest discover -s schema/tests -v
 
 | 日期 | 決定 |
 |---|---|
+| 2027-01-01 | 第一版底部導覽：首頁、紀錄、語音、恢復、月曆 |
+| 2027-01-01 | 每日狀態可以分次填，沒填齊也能先存 |
+| 2027-01-01 | 單次錄音最長 55 秒 |
+| 2027-01-01 | 語音測試使用 Google 美國區域 |
 | 2026-12-31 | 備份與還原列為 P0 |
 | 2026-12-31 | 訓練提醒依使用者勾選的每週訓練日判斷 |
 | 2026-12-31 | 離線錄音由使用者按重試，不自動上傳 |
@@ -263,6 +267,11 @@ python -m unittest discover -s schema/tests -v
 - [AI 處理設計](docs/12_ai_analysis_design.md)
 - [語音整合架構](docs/13_voice_integration.md)
 - [語音欄位對應](docs/14_voice_field_mapping.md)
+- [安全設計](docs/15_security.md)
+- [測試計畫](docs/16_testing.md)
+- [開發順序](docs/17_roadmap.md)
+- [部署設計](docs/18_deployment.md)
+- [技術設計](docs/19_technical_design.md)
 - [備賽規格 v0.3（原文）](docs/sasd/contest_prep_data_spec.md)
 - [備賽規格整合紀錄](docs/sasd/contest_prep_integration.md)
 - [資料結構說明](schema/README.md)

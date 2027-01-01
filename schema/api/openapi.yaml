@@ -33,7 +33,7 @@ paths:
                 audio:
                   type: string
                   contentMediaType: application/octet-stream
-                  description: 最長 55 秒、最大 5 MB。格式在語音測試後決定
+                  description: 最長 55 秒、最大 5 MB。WAV，16 kHz、單聲道、16-bit
                 provider:
                   $ref: '#/components/schemas/ProviderName'
                 language:
@@ -181,7 +181,7 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      description: 憑證的取得方式在 Phase 3 決定
+      description: 手機的連線碼，見 docs/15_security.md
   parameters:
     RequestId:
       name: X-Request-Id
