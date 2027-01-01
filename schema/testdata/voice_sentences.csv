@@ -1,0 +1,51 @@
+id,category,sentence,intent,expected_fields
+1,完整句,今天上斜史密斯臥推六十公斤，十下三組，最後一組 RIR 一,exercise_record,exercise.name=incline_smith_machine_press; exercise.weight@1=60 kg; exercise.reps@1=10; exercise.sets@1=3; exercise.rir=1; exercise.date={today}
+2,完整句,槓鈴臥推八十公斤，八下四組，RIR 二,exercise_record,exercise.name=barbell_bench_press; exercise.weight@1=80 kg; exercise.reps@1=8; exercise.sets@1=4; exercise.rir=2
+3,完整句,深蹲一百公斤，六下五組，RIR 一,exercise_record,exercise.name=barbell_squat; exercise.weight@1=100 kg; exercise.reps@1=6; exercise.sets@1=5; exercise.rir=1
+4,完整句,羅馬尼亞硬舉九十公斤，十下三組，RIR 二,exercise_record,exercise.name=romanian_deadlift; exercise.weight@1=90 kg; exercise.reps@1=10; exercise.sets@1=3; exercise.rir=2
+5,完整句,坐姿腿彎舉四十五公斤，十二下四組，RIR 零,exercise_record,exercise.name=seated_leg_curl; exercise.weight@1=45 kg; exercise.reps@1=12; exercise.sets@1=4; exercise.rir=0
+6,中英夾雜,Lat Pulldown 六十五公斤，十下四組，RIR 一,exercise_record,exercise.name=lat_pulldown; exercise.weight@1=65 kg; exercise.reps@1=10; exercise.sets@1=4; exercise.rir=1
+7,中英夾雜,Hip Thrust 一百二十公斤，八下三組,exercise_record,exercise.name=hip_thrust; exercise.weight@1=120 kg; exercise.reps@1=8; exercise.sets@1=3
+8,中英夾雜,Hack Squat 一百四十公斤，十下三組，RIR 二,exercise_record,exercise.name=hack_squat; exercise.weight@1=140 kg; exercise.reps@1=10; exercise.sets@1=3; exercise.rir=2
+9,中英夾雜,Cable Fly 十五公斤，十五下三組,exercise_record,exercise.name=cable_fly; exercise.weight@1=15 kg; exercise.reps@1=15; exercise.sets@1=3
+10,中英夾雜,Romanian Deadlift 一百公斤做八下，總共四組,exercise_record,exercise.name=romanian_deadlift; exercise.weight@1=100 kg; exercise.reps@1=8; exercise.sets@1=4
+11,英文,"Leg press two hundred kilos, twelve reps, three sets, RIR one",exercise_record,exercise.name=leg_press; exercise.weight@1=200 kg; exercise.reps@1=12; exercise.sets@1=3; exercise.rir=1
+12,英文,"Barbell row seventy kilos, ten reps, four sets",exercise_record,exercise.name=barbell_row; exercise.weight@1=70 kg; exercise.reps@1=10; exercise.sets@1=4
+13,英文,Body weight sixty-seven kilos today,daily_checkin,checkin.weight=67 kg; checkin.date={today}
+14,順序不同,四組八下，槓鈴划船七十公斤,exercise_record,exercise.name=barbell_row; exercise.weight@1=70 kg; exercise.reps@1=8; exercise.sets@1=4
+15,順序不同,做了三組，每組十二下，啞鈴側平舉十公斤,exercise_record,exercise.name=dumbbell_lateral_raise; exercise.weight@1=10 kg; exercise.reps@1=12; exercise.sets@1=3
+16,順序不同,RIR 一，九十公斤，深蹲十下三組,exercise_record,exercise.name=barbell_squat; exercise.weight@1=90 kg; exercise.reps@1=10; exercise.sets@1=3; exercise.rir=1
+17,每組不同,深蹲第一組一百公斤八下，後兩組九十公斤十下,exercise_record,exercise.name=barbell_squat; exercise.weight@1=100 kg; exercise.reps@1=8; exercise.sets@1=1; exercise.weight@2=90 kg; exercise.reps@2=10; exercise.sets@2=2
+18,每組不同,臥推我用槓鈴，八十公斤八下兩組，七十公斤十二下一組,exercise_record,exercise.name=barbell_bench_press; exercise.weight@1=80 kg; exercise.reps@1=8; exercise.sets@1=2; exercise.weight@2=70 kg; exercise.reps@2=12; exercise.sets@2=1
+19,小數與單位,站姿肩推四十二點五公斤，八下三組,exercise_record,exercise.name=standing_shoulder_press; exercise.weight@1=42.5 kg; exercise.reps@1=8; exercise.sets@1=3
+20,小數與單位,啞鈴肩推五十磅，十下三組,exercise_record,exercise.name=dumbbell_shoulder_press; exercise.weight@1=50 lb; exercise.reps@1=10; exercise.sets@1=3
+21,小數與單位,槓鈴彎舉三十公斤半，十下三組,exercise_record,exercise.name=barbell_curl; exercise.weight@1=30.5 kg; exercise.reps@1=10; exercise.sets@1=3
+22,缺欄位,今天做了槓鈴臥推，三組,exercise_record,exercise.name=barbell_bench_press; exercise.sets@1=3; exercise.date={today}
+23,缺欄位,深蹲做了四組，RIR 二,exercise_record,exercise.name=barbell_squat; exercise.sets@1=4; exercise.rir=2
+24,缺欄位,腿推兩百公斤,exercise_record,exercise.name=leg_press; exercise.weight@1=200 kg
+25,日期,昨天硬舉一百四十公斤，五下三組,exercise_record,exercise.name=deadlift; exercise.weight@1=140 kg; exercise.reps@1=5; exercise.sets@1=3; exercise.date={yesterday}
+26,日期,昨天體重六十六點八公斤,daily_checkin,checkin.weight=66.8 kg; checkin.date={yesterday}
+27,身體數據,今天體重六十七公斤，體脂百分之十五，骨骼肌三十三點五公斤,body_composition,composition.date={today}; composition.weight=67 kg; composition.body_fat=15; composition.skeletal_muscle=33.5 kg
+28,身體數據,體重六十六點五公斤，體脂十四點八趴,body_composition,composition.weight=66.5 kg; composition.body_fat=14.8
+29,身體數據,腰圍七十六公分，右上臂三十七點五公分,body_measurement,measurement.waist=76 cm; measurement.upper_arm_right=37.5 cm
+30,身體數據,右大腿五十八公分，左大腿五十七點五公分,body_measurement,measurement.thigh_right=58 cm; measurement.thigh_left=57.5 cm
+31,每日狀態,今天體重六十七公斤,daily_checkin,checkin.weight=67 kg; checkin.date={today}
+32,每日狀態,昨晚睡六個半小時，手錶睡眠分數七十二,daily_checkin,checkin.sleep_hours=6.5; checkin.watch_sleep_score=72
+33,每日狀態,今天壓力四分，自覺恢復三分,daily_checkin,checkin.date={today}; checkin.stress=4; checkin.self_recovery=3
+34,每日狀態,膝蓋有點痛，白天精神四分,daily_checkin,checkin.daytime_alertness=4; checkin.notes=膝蓋有點痛
+35,飲食,早餐吃了三顆水煮蛋和一片全麥吐司,nutrition_record,nutrition.meal_type=breakfast; nutrition.food=水煮蛋; nutrition.portion_count=3; nutrition.portion_label=顆 | nutrition.meal_type=breakfast; nutrition.food=全麥吐司; nutrition.portion_count=1; nutrition.portion_label=片
+36,飲食,午餐吃了一碗白飯,nutrition_record,nutrition.meal_type=lunch; nutrition.food=白飯; nutrition.portion_count=1; nutrition.portion_label=碗
+37,飲食,晚餐雞胸肉兩百公克，地瓜一百五十公克,nutrition_record,nutrition.meal_type=dinner; nutrition.food=雞胸肉; nutrition.grams=200 g | nutrition.meal_type=dinner; nutrition.food=地瓜; nutrition.grams=150 g
+38,飲食,練完喝了一份乳清蛋白,nutrition_record,nutrition.food=乳清蛋白; nutrition.portion_count=1; nutrition.portion_label=份
+39,Posing,Front Double Biceps 練十五分鐘，錄影三次，第三次比較穩,posing_record,posing.pose=front_double_biceps; posing.duration=15 min; posing.recording_count=3; posing.notes=第三次比較穩
+40,Posing,今天 Vacuum Pose 練十分鐘,posing_record,posing.date={today}; posing.pose=vacuum_pose; posing.duration=10 min
+41,Posing,Rear Lat Spread 練了二十分鐘，左邊比較難打開,posing_record,posing.pose=rear_lat_spread; posing.duration=20 min; posing.notes=左邊比較難打開
+42,備忘,記一下，教練說拉背時肩胛先下沉,memo_record,memo.source=coach; memo.category=training
+43,備忘,備忘，深蹲要先吸氣再往下，膝蓋對齊腳尖,memo_record,memo.category=training
+44,多筆,今天深蹲一百公斤八下四組，接著腿推兩百公斤十二下三組,exercise_record+exercise_record,exercise.name=barbell_squat; exercise.weight@1=100 kg; exercise.reps@1=8; exercise.sets@1=4; exercise.date={today} | exercise.name=leg_press; exercise.weight@1=200 kg; exercise.reps@1=12; exercise.sets@1=3; exercise.date={today}
+45,多筆,體重六十七公斤，槓鈴臥推八十公斤八下四組，教練說手肘不要太開,daily_checkin+exercise_record+memo_record,checkin.weight=67 kg | exercise.name=barbell_bench_press; exercise.weight@1=80 kg; exercise.reps@1=8; exercise.sets@1=4 | memo.source=coach; memo.category=training
+46,更正,重量不是九十，是九十五公斤,correction,exercise.weight=95 kg
+47,更正,次數改成十二下,correction,exercise.reps=12
+48,取消,剛剛那筆不要儲存,cancel,
+49,不支援,上週平均體重是多少,unsupported,
+50,不支援,從下週開始進入增肌期，預計十二週,unsupported,

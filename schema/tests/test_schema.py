@@ -198,6 +198,33 @@ class ApiExampleTest(unittest.TestCase):
                         self.assertIn(item["value"], self.exercises)
 
 
+class VoiceSentenceTest(unittest.TestCase):
+    def test_expected_answers_match_schema(self):
+        intents = load_intents()
+        with open(ROOT / "testdata" / "voice_sentences.csv", encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 50)
+        self.assertEqual(len({r["sentence"] for r in rows}), 50)
+        fields = {f["id"]: (f, name) for name, s in intents.items() for f in s["fields"]}
+        refs = {}
+        for name, key in (("exercises", "id"), ("poses", "code")):
+            with open(ROOT / "seed" / f"{name}.csv", encoding="utf-8", newline="") as f:
+                refs[name] = {r[key] for r in csv.DictReader(f)}
+        for row in rows:
+            for record in filter(None, row["expected_fields"].split(" | ")):
+                for pair in record.split("; "):
+                    key, value = pair.split("=", 1)
+                    field, intent = fields[key.split("@")[0]]
+                    if row["intent"] != "correction":
+                        self.assertIn(intent, row["intent"].split("+"), row["sentence"])
+                    if isinstance(field["enum"], list):
+                        self.assertIn(value, field["enum"], row["sentence"])
+                    if field["id"] == "exercise.name":
+                        self.assertIn(value, refs["exercises"])
+                    if field["id"] == "posing.pose":
+                        self.assertIn(value, refs["poses"])
+
+
 class CalculationTest(unittest.TestCase):
     cases = json.loads((ROOT / "reference" / "cases.json").read_text("utf-8"))
 

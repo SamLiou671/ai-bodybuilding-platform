@@ -9,6 +9,7 @@
 | `fields/{intent}.json` | 每個意圖的欄位：型別、單位、範圍、必填、對應的資料表欄位 |
 | `database/column_names.json` | 欄位的中文說明，用來產生資料字典 |
 | `api/openapi.yaml`、`api/examples/` | 後端 API 格式與範例 |
+| `testdata/voice_sentences.csv` | 50 句語音測試與正確答案（虛構） |
 | `rules/prep_rules.json` | 備賽判斷順序與可調整的門檻 |
 | `rules/reminders.json` | 每日提醒項目與完成條件 |
 | `rules/safety.json` | 警示症狀與就醫提醒文字 |
