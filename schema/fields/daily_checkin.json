@@ -5,6 +5,7 @@
   "status": "draft",
   "target_table": "daily_checkins",
   "min_optional_fields": 0,
+  "allow_partial": true,
   "fields": [
     {
       "id": "checkin.date",

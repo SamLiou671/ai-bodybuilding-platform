@@ -7,6 +7,8 @@
 | `database/001_initial.sql` | SQLite 資料表 |
 | `fields/registry.json` | 語音意圖清單與優先順序 |
 | `fields/{intent}.json` | 每個意圖的欄位：型別、單位、範圍、必填、對應的資料表欄位 |
+| `database/column_names.json` | 欄位的中文說明，用來產生資料字典 |
+| `api/openapi.yaml`、`api/examples/` | 後端 API 格式與範例 |
 | `rules/prep_rules.json` | 備賽判斷順序與可調整的門檻 |
 | `rules/reminders.json` | 每日提醒項目與完成條件 |
 | `rules/safety.json` | 警示症狀與就醫提醒文字 |
@@ -26,13 +28,21 @@ python -m unittest discover -s schema/tests -v
 
 1. 還沒有正式版 App 時，直接改 `001_initial.sql`。
 2. App 開始存真實資料後，不再改舊檔，改為新增 `002_說明.sql`，並寫對應的 Room migration。
-3. 改欄位時，同時改 `database`、`fields`，再跑測試。
-4. 改 `fields` 的必填、單位或範圍時，把該檔的 `version` 加 1。
+3. 改欄位時，同時改 `database`、`fields`，執行 `python scripts/gen_data_docs.py`，再跑測試。
+4. 改 `fields` 的必填、單位或範圍時，把該檔與 `registry.json` 的 `version` 都加 1。API 的 `schema_version` 用的是 `registry.json` 的版本。
 
 ## 給 Android 的提醒
 
 - Room 不支援 `CHECK` 條件，範圍檢查要在驗證模組和寫入前各做一次。
 - 為了相容 Android 9，不使用 `STRICT`、`UPSERT` 和 generated column。
+
+## `fields` 的特殊設定
+
+| 設定 | 意思 |
+|---|---|
+| `repeating` | 這些欄位可以有多組，例如每組重量不同 |
+| `allow_partial` | 必填沒填齊也能先存，並標示未完成 |
+| `min_optional_fields` | 選填欄位至少要有幾個 |
 
 ## 資料表分組
 

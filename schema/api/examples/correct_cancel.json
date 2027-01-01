@@ -1,0 +1,47 @@
+{
+  "description": "取消目前這一筆",
+  "request": {
+    "text": "剛剛那筆不要儲存",
+    "provider": "claude",
+    "local_date": "2026-12-31",
+    "timezone": "Asia/Taipei",
+    "schema_version": 1,
+    "pending_record": {
+      "intent": "exercise_record",
+      "source_text": "深蹲九十公斤十五下三組",
+      "fields": [
+        {
+          "field": "exercise.name",
+          "value": "barbell_squat",
+          "unit": null,
+          "group": 1
+        },
+        {
+          "field": "exercise.weight",
+          "value": 90,
+          "unit": "kg",
+          "group": 1
+        },
+        {
+          "field": "exercise.reps",
+          "value": 15,
+          "unit": null,
+          "group": 1
+        },
+        {
+          "field": "exercise.sets",
+          "value": 3,
+          "unit": null,
+          "group": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "action": "cancel",
+    "records": [],
+    "unsupported": [],
+    "provider": "claude",
+    "schema_version": 1
+  }
+}

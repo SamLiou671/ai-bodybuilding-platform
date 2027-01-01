@@ -1,11 +1,14 @@
-"""檢查 Phase 1 文件的編號、畫面代號與資料表名稱是否對得上。"""
+"""檢查文件的編號、畫面代號與資料表名稱是否對得上。"""
 import csv
 import re
+import sys
 import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 DOCS = REPO / "docs"
+sys.path.insert(0, str(REPO / "scripts"))
+import gen_data_docs  # noqa: E402
 
 
 def read(name):
@@ -56,6 +59,20 @@ class DocsTest(unittest.TestCase):
         for name in ("02_system_requirements.md", "05_use_cases.md"):
             for ref in re.findall(r"\bN?FR-[A-Z]+-\d+", read(name)):
                 self.assertIn(ref, known, name)
+
+    def test_generated_docs_are_up_to_date(self):
+        for name, text in gen_data_docs.build().items():
+            self.assertEqual(read(name), text, f"{name} 過期，請執行 python scripts/gen_data_docs.py")
+
+    def test_ui_doc_uses_known_screens(self):
+        for ref in re.findall(r"\b[A-G]\d{1,2}\b", read("11_ui_ux.md")):
+            self.assertIn(ref, self.screens)
+
+    def test_local_links_exist(self):
+        for path in [REPO / "README.md", *DOCS.glob("*.md"), *REPO.glob("*/README.md")]:
+            for link in re.findall(r"\]\(([^)#\s]+)", path.read_text("utf-8")):
+                if "://" not in link:
+                    self.assertTrue((path.parent / link).exists(), f"{path.name} → {link}")
 
 
 if __name__ == "__main__":

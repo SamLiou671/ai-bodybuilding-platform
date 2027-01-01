@@ -141,11 +141,61 @@ class FieldSchemaTest(unittest.TestCase):
         for schema in self.intents.values():
             for field in schema["fields"]:
                 if field["column"] is None:
-                    self.assertEqual(field["id"], "exercise.sets")
+                    self.assertIn(field["id"], ("exercise.sets", "nutrition.portion_count", "nutrition.portion_label"))
                     continue
                 table, column = field["column"].split(".")
                 cols = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
                 self.assertIn(column, cols, field["column"])
+
+
+    def test_repeating_fields_exist(self):
+        for schema in self.intents.values():
+            ids = {f["id"] for f in schema["fields"]}
+            self.assertLessEqual(set(schema.get("repeating", [])), ids)
+
+
+class ConfirmTest(unittest.TestCase):
+    def test_second_confirm_changes_nothing_even_when_updating_a_daily_row(self):
+        """每日狀態會更新既有的列，主鍵擋不住重複確認，要靠狀態判斷。"""
+        db = build_db()
+        self.addCleanup(db.close)
+        db.execute("INSERT INTO voice_sessions (id,athlete_id,input_mode,status,started_at) "
+                   "VALUES ('v1','a1','after_recording','awaiting_confirmation',?)", (NOW,))
+        db.execute("INSERT INTO voice_parsed_records (id,session_id,intent,schema_version,parsed_json,"
+                   "validation_status,created_at) VALUES ('p1','v1','daily_checkin',1,'{}','valid',?)", (NOW,))
+        sql = ("UPDATE voice_parsed_records SET confirmation_status='confirmed', resolved_at=? "
+               "WHERE id='p1' AND confirmation_status='pending'")
+        self.assertEqual(db.execute(sql, (NOW,)).rowcount, 1)
+        self.assertEqual(db.execute(sql, (NOW,)).rowcount, 0)
+
+
+class ApiExampleTest(unittest.TestCase):
+    """範例裡的意圖、欄位、動作代碼與原話都要對得上。"""
+
+    def setUp(self):
+        self.intents = load_intents()
+        with open(ROOT / "seed" / "exercises.csv", encoding="utf-8", newline="") as f:
+            self.exercises = {r["id"] for r in csv.DictReader(f)}
+        self.examples = [json.loads(p.read_text("utf-8")) for p in (ROOT / "api" / "examples").glob("*.json")]
+        self.assertTrue(self.examples)
+
+    def test_openapi_lists_the_same_intents(self):
+        text = (ROOT / "api" / "openapi.yaml").read_text("utf-8")
+        block = text.split("    Intent:\n")[1].split("    Transcript:")[0]
+        self.assertEqual({x.strip()[2:] for x in block.splitlines() if x.strip().startswith("- ")}, set(self.intents))
+
+    def test_examples_match_field_schema(self):
+        for example in self.examples:
+            for record in example["response"]["records"]:
+                self.assertIn(record["source_text"], example["request"]["text"])
+                schema = self.intents[record["intent"]]
+                fields = {f["id"]: f for f in schema["fields"]}
+                for item in record["fields"]:
+                    self.assertIn(item["field"], fields)
+                    if item["group"] > 1:
+                        self.assertIn(item["field"], schema.get("repeating", []))
+                    if item["field"] == "exercise.name":
+                        self.assertIn(item["value"], self.exercises)
 
 
 class CalculationTest(unittest.TestCase):
